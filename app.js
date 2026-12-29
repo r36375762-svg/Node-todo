@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const hostname = '127.0.0.1'; // Your server ip address
+const hostname = '0.0.0.0';
 const port = 3000;
 
 const version = '1.0.0';
@@ -18,6 +18,6 @@ app.get('/health', (req, res) => {
     console.log(`[Version ${version}]: New request => http://${hostname}:${port}`+req.url);
 })
 
-app.listen(port, () => {
+app.listen(port, hostname, () => {
     console.log(`[Version ${version}]: Server running at http://${hostname}:${port}/`);
 })
